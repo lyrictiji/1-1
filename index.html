@@ -114,13 +114,15 @@
   .method-grid{margin-top:60px; display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); border:1px solid var(--border);}
   @media (max-width:900px){.method-grid{grid-template-columns:1fr 1fr;}}
   @media (max-width:560px){.method-grid{grid-template-columns:1fr;}}
+  .method-grid.three{grid-template-columns:repeat(3,1fr);}
+  @media (max-width:900px){.method-grid.three{grid-template-columns:1fr;}}
   .method-card{background:var(--bg); padding:34px 26px; transition:background .25s;}
   .method-card:hover{background:var(--bg-elev);}
   .method-card .idx{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted-2); display:flex; justify-content:space-between;}
   .method-card h3{font-size:19px; margin:22px 0 10px; font-weight:400;}
   .method-card p{font-size:13.8px; color:var(--muted); line-height:1.6;}
 
-  .pricing-grid{margin-top:60px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px;}
+  .pricing-grid{margin-top:60px; display:grid; grid-template-columns:1fr 1fr; gap:22px;}
   @media (max-width:980px){.pricing-grid{grid-template-columns:1fr 1fr;}}
   @media (max-width:640px){.pricing-grid{grid-template-columns:1fr;}}
   .price-card{border:1px solid var(--border); padding:40px 34px; position:relative; background:var(--bg-elev); display:flex; flex-direction:column;}
@@ -137,12 +139,7 @@
   .price-card li::before{content:"—"; color:var(--muted-2); flex-shrink:0;}
 
 
-  table.schedule{width:100%; border-collapse:collapse; margin-top:50px; font-size:14px;}
-  table.schedule th{text-align:left; font-weight:500; color:var(--muted-2); font-size:11px; text-transform:uppercase; letter-spacing:.08em; padding:12px 14px; border-bottom:1px solid var(--border-2);}
-  table.schedule td{padding:16px 14px; border-bottom:1px solid var(--border); color:var(--muted);}
-  table.schedule td.ev{color:var(--fg);}
   .pill{display:inline-block; font-size:10.5px; padding:3px 9px; border:1px solid var(--border-2); border-radius:20px; color:var(--muted);}
-  @media(max-width:700px){ table.schedule{font-size:12.5px;} table.schedule th:nth-child(1),table.schedule td:nth-child(1){display:none;} }
 
   .faq-list{margin-top:50px; max-width:760px;}
   .faq-item{border-top:1px solid var(--border); padding:22px 0;}
@@ -180,7 +177,6 @@
       <a href="#strategy">My Strategy</a>
       <a href="#psychology">Psychology</a>
       <a href="#pricing">Pricing</a>
-      <a href="#schedule">Schedule</a>
       <a href="#faq">FAQ</a>
     </div>
     <div class="navcta">
@@ -193,11 +189,11 @@
 
   <section class="hero" style="border-top:none; padding-bottom:40px;">
     <div class="wrap">
-      <div class="kicker"><span class="dot"></span> Private 1-1 seats limited</div>
+      <div class="kicker"><span class="dot"></span> 1-1 seats limited</div>
       <h1>Trade with <em>Areté</em>.</h1>
       <p class="lead">Areté is a day-trading community that provides personalized 1-on-1 mentorship for traders at all experience levels, from beginners to experienced futures traders.</p>
       <div class="hero-ctas">
-        <a class="btn btn-solid" id="heroJoinBtn" href="#pricing">Request a seat</a>
+        <a class="btn btn-solid" id="heroJoinBtn" href="#pricing">Join</a>
       </div>
     </div>
   </section>
@@ -207,7 +203,7 @@
       <div class="eyebrow"><span class="n">01</span> My Strategy</div>
       <h2 class="title">Learn my advanced<span class="fade"> AMD Strategy.</span></h2>
       <p class="sub">My advanced AMD (Accumulation–Manipulation–Distribution) trading strategy is taught through a structured lecture vault you work through in order, with homework assigned after each one so the concept actually sticks before you trade it live.</p>
-      <div class="method-grid">
+      <div class="method-grid three">
         <div class="method-card">
           <div class="idx"><span>01</span><span>Watch</span></div>
           <h3>Lecture videos</h3>
@@ -219,13 +215,8 @@
           <p>Every lecture comes with an assignment: mark up charts, identify the phase, or journal a setup. I review it before you move to the next one.</p>
         </div>
         <div class="method-card">
-          <div class="idx"><span>03</span><span>Trade</span></div>
-          <h3>See it live</h3>
-          <p>See my strategy traded live and put into practice for better understanding.</p>
-        </div>
-        <div class="method-card">
           <span class="pill" style="margin-bottom:14px; display:inline-block;">1-1 Only</span>
-          <div class="idx"><span>04</span><span>Refine</span></div>
+          <div class="idx"><span>03</span><span>Refine</span></div>
           <h3>1-on-1 or journal review</h3>
           <p>Depending on your tier, we go over your homework and journal weekly in a private call, or you get feedback directly in your journal.</p>
         </div>
@@ -280,62 +271,29 @@
           </ul>
           <a class="btn" id="freeCheckoutBtn" href="https://whop.com/arete-1f3a/free-e0-793e/" target="_blank" rel="noopener">Join Free</a>
         </div>
-        <div class="price-card">
-          <span class="tag">Student</span>
-          <div class="role">Discord role · Student</div>
-          <h3>Student</h3>
-          <div class="desc">For traders learning the strategy in the group setting.</div>
-          <div class="amount">$350<span> one-time</span></div>
-          <ul>
-            <li>Full lecture vault access</li>
-            <li>Group calls and live trading sessions</li>
-            <li>Your own private journal</li>
-            <li>Daily market recap breakdowns of executed trades to build the discipline and mindset to stop sabotaging your own trading</li>
-            <li>Not prioritized over 1-on-1 Mentorship members for calls or reviews</li>
-          </ul>
-          <a class="btn" id="studentCheckoutBtn" href="https://whop.com/arete-1f3a/lifetime-02-cd79/" target="_blank" rel="noopener">Apply as Student</a>
-        </div>
         <div class="price-card premium">
           <span class="tag">1-on-1</span>
           <div class="role">Discord role · 1-on-1 Mentorship</div>
           <h3>1-on-1 Mentorship</h3>
           <div class="desc">Full mentorship — your trades, your journal, every week.</div>
-          <div class="amount">$800<span> one-time</span></div>
+          <div class="amount">$350<span> one-time</span></div>
           <ul>
-            <li>Everything in Student</li>
+            <li>Video lectures</li>
+            <li>Your own private journal</li>
+            <li>Daily market recap breakdowns of executed trades to build the discipline and mindset to stop sabotaging your own trading</li>
             <li>One private 1-on-1 call per week</li>
             <li>Weekly journal reviews</li>
             <li>Lecture homework reviewed directly</li>
           </ul>
-          <a class="btn btn-solid" id="oneOnOneCheckoutBtn" href="https://whop.com/arete-1f3a/arete-8e/" target="_blank" rel="noopener">Apply for 1-on-1 Mentorship</a>
+          <a class="btn btn-solid" id="oneOnOneCheckoutBtn" href="https://whop.com/aretepoi/1-1-20/" target="_blank" rel="noopener">Apply for 1-on-1 Mentorship</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="schedule">
-    <div class="wrap">
-      <div class="eyebrow"><span class="n">04</span> Live schedule</div>
-      <h2 class="title">Live trading<span class="fade"> every weekday except Tuesday and Thursday.</span></h2>
-      <p class="sub">Tuesdays, Thursdays, and weekends are off days — no live session. Monday, Wednesday, and Friday, the desk is live.</p>
-      <table class="schedule">
-        <thead><tr><th>Day</th><th>Time</th><th>Event</th><th>Type</th></tr></thead>
-        <tbody>
-          <tr><td>Monday</td><td class="ev">09:30 EST</td><td class="ev">Live trading, narrated</td><td><span class="pill">Live</span></td></tr>
-          <tr><td>Tuesday</td><td class="ev">—</td><td class="ev">No live session</td><td><span class="pill">Off</span></td></tr>
-          <tr><td>Wednesday</td><td class="ev">09:30 EST</td><td class="ev">Live trading, narrated</td><td><span class="pill">Live</span></td></tr>
-          <tr><td>Thursday</td><td class="ev">—</td><td class="ev">No live session</td><td><span class="pill">Off</span></td></tr>
-          <tr><td>Friday</td><td class="ev">09:30 EST</td><td class="ev">Live trading, narrated</td><td><span class="pill">Live</span></td></tr>
-          <tr><td>Weekend</td><td class="ev">—</td><td class="ev">No live session</td><td><span class="pill">Off</span></td></tr>
-          <tr><td>Weekly</td><td class="ev">By booking</td><td class="ev">Your 1-on-1 call (1-on-1 Mentorship)</td><td><span class="pill">1-on-1</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
   <section id="faq">
     <div class="wrap">
-      <div class="eyebrow"><span class="n">05</span> FAQ</div>
+      <div class="eyebrow"><span class="n">04</span> FAQ</div>
       <h2 class="title">Questions before<span class="fade"> you apply?</span></h2>
       <div class="faq-list" id="faqList">
         <div class="faq-item open">
@@ -343,12 +301,12 @@
           <div class="faq-a"><p>No — but you should be comfortable on a sim or small size. Replace this with your real onboarding requirement.</p></div>
         </div>
         <div class="faq-item">
-          <div class="faq-q"><h4>What's the difference between Student and 1-on-1 Mentorship?</h4><span class="plus">+</span></div>
-          <div class="faq-a"><p>Student covers the full lecture vault, group calls, live trading sessions, and your own journal. 1-on-1 Mentorship adds a private weekly call, weekly journal reviews, and direct homework review — Student members are never prioritized over 1-on-1 members for calls or reviews.</p></div>
-        </div>
-        <div class="faq-item">
           <div class="faq-q"><h4>Do you guarantee results?</h4><span class="plus">+</span></div>
           <div class="faq-a"><p>No. Trading carries real risk. What's guaranteed is the structure — a real weekly call, a mentor reading your journal, and a process you can repeat.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><h4>Do you offer refunds?</h4><span class="plus">+</span></div>
+          <div class="faq-a"><p>No. All sales are final and there are no refunds. Mentorship is a one-time payment — you pay once, with no subscription or recurring fees.</p></div>
         </div>
       </div>
     </div>
@@ -356,7 +314,7 @@
 
   <section class="cta-band">
     <div class="wrap">
-      <div class="eyebrow" style="justify-content:center;"><span class="n">06</span> Apply</div>
+      <div class="eyebrow" style="justify-content:center;"><span class="n">05</span> Apply</div>
       <h2 class="serif">Join Areté</h2>
       <p class="sub" style="margin:16px auto 0; text-align:center;">Apply here and join the next 1-on-1 call.</p>
       <div class="ctas">
@@ -372,7 +330,7 @@
     <div class="foot-grid">
       <div>
         <div class="logo" style="margin-bottom:12px;">ARETÉ</div>
-        <p style="max-width:300px; color:var(--muted-2);">A private 1-on-1 day-trading mentorship. Live sessions, a proven strategy, one mentor.</p>
+        <p style="max-width:300px; color:var(--muted-2);">A private 1-on-1 day-trading mentorship. A proven strategy, one mentor.</p>
       </div>
       <div class="foot-links">
         <a href="#strategy">My Strategy</a>
