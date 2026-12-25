@@ -98,6 +98,7 @@
   }
   .kicker .dot{width:6px;height:6px;border-radius:50%;background:#e8e8e4; box-shadow:0 0 8px #fff; animation:pulse 2s infinite;}
   @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+  .hero .wrap{width:100%;}
   .hero h1{font-size:clamp(40px,7vw,84px); line-height:1.02; font-weight:400; max-width:900px; letter-spacing:-0.01em;}
   .hero h1 em{font-style:italic; color:var(--muted);}
   .hero p.lead{margin-top:26px; max-width:560px; font-size:17px; line-height:1.65; color:var(--muted);}
@@ -122,12 +123,11 @@
   .method-card h3{font-size:19px; margin:22px 0 10px; font-weight:400;}
   .method-card p{font-size:13.8px; color:var(--muted); line-height:1.6;}
 
-  .pricing-grid{margin-top:60px; display:grid; grid-template-columns:1fr 1fr; gap:22px;}
-  @media (max-width:980px){.pricing-grid{grid-template-columns:1fr 1fr;}}
-  @media (max-width:640px){.pricing-grid{grid-template-columns:1fr;}}
+  .pricing-grid{margin:60px auto 0; display:grid; grid-template-columns:1fr; max-width:520px; gap:22px;}
   .price-card{border:1px solid var(--border); padding:40px 34px; position:relative; background:var(--bg-elev); display:flex; flex-direction:column;}
   .price-card.premium{border-color:var(--border-2); background:var(--bg-elev-2);}
   .price-card .tag{position:absolute; top:28px; right:34px; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted-2); border:1px solid var(--border); padding:4px 10px; border-radius:20px;}
+  @media (max-width:560px){.price-card .tag{position:static; align-self:flex-start; margin-bottom:16px;}}
   .price-card .role{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted-2); letter-spacing:.08em; text-transform:uppercase;}
   .price-card h3{font-size:28px; margin:12px 0 6px; font-weight:400;}
   .price-card .desc{color:var(--muted); font-size:14px; margin-bottom:26px;}
@@ -260,23 +260,12 @@
       <h2 class="title">Choose your path.</h2>
       <p class="sub">Roles are granted inside Discord after you apply.</p>
       <div class="pricing-grid">
-        <div class="price-card">
-          <span class="tag">Free</span>
-          <div class="role">Discord role · Free</div>
-          <h3>Free</h3>
-          <div class="desc">For traders who just want in the door.</div>
-          <div class="amount">$0<span> forever</span></div>
-          <ul>
-            <li>Free access to the Discord server</li>
-          </ul>
-          <a class="btn" id="freeCheckoutBtn" href="https://whop.com/arete-1f3a/free-e0-793e/" target="_blank" rel="noopener">Join Free</a>
-        </div>
         <div class="price-card premium">
           <span class="tag">1-on-1</span>
           <div class="role">Discord role · 1-on-1 Mentorship</div>
           <h3>1-on-1 Mentorship</h3>
           <div class="desc">Full mentorship — your trades, your journal, every week.</div>
-          <div class="amount">$350<span> one-time</span></div>
+          <div class="amount">$450<span> one-time</span></div>
           <ul>
             <li>Video lectures</li>
             <li>Your own private journal</li>
@@ -298,7 +287,7 @@
       <div class="faq-list" id="faqList">
         <div class="faq-item open">
           <div class="faq-q"><h4>Do I need experience before joining?</h4><span class="plus">+</span></div>
-          <div class="faq-a"><p>No — but you should be comfortable on a sim or small size. Replace this with your real onboarding requirement.</p></div>
+          <div class="faq-a"><p>No — but you should be comfortable on a sim or small size.</p></div>
         </div>
         <div class="faq-item">
           <div class="faq-q"><h4>Do you guarantee results?</h4><span class="plus">+</span></div>
