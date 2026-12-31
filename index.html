@@ -9,16 +9,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#060606;
-    --bg-elev:#101010;
-    --bg-elev-2:#161616;
-    --fg:#f3f3f1;
-    --muted:#9c9c98;
-    --muted-2:#6c6c68;
-    --border:rgba(255,255,255,0.10);
-    --border-2:rgba(255,255,255,0.16);
-    --accent:#ffffff;
-    --accent-dim:#cfcfcb;
+    --bg:#f2f2f0; --bg-rgb:242,242,240; --bg-elev:#f5f5f3; --bg-elev-2:#f7f7f5;
+    --fg:#131313; --ink:19,19,19; --muted:#515151; --muted-2:#6a6a69;
+    --em:#7a7a76; --btn:#131313; --btn-hover:#363636; --btn-fg:#f8f8f8; --snow:126,133,143;
+    --border:rgba(var(--ink),.14); --border-2:rgba(var(--ink),.26);
     padding-top: env(safe-area-inset-top,0px);
     padding-bottom: env(safe-area-inset-bottom,0px);
   }
@@ -34,7 +28,7 @@
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
-  ::selection{background:#fff;color:#000;}
+  ::selection{background:var(--fg);color:var(--bg);}
   h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;}
   .mono{font-family:'JetBrains Mono',monospace;}
   a{color:inherit;text-decoration:none;}
@@ -46,9 +40,9 @@
   .fog-layer{
     position:absolute; inset:-10%;
     background:
-      radial-gradient(ellipse 60% 40% at 20% 30%, rgba(255,255,255,0.05), transparent 60%),
-      radial-gradient(ellipse 50% 35% at 80% 70%, rgba(255,255,255,0.04), transparent 60%),
-      radial-gradient(ellipse 70% 50% at 50% 100%, rgba(255,255,255,0.06), transparent 70%);
+      radial-gradient(ellipse 60% 40% at 20% 30%, rgba(var(--ink),0.05), transparent 60%),
+      radial-gradient(ellipse 50% 35% at 80% 70%, rgba(var(--ink),0.04), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 50% 100%, rgba(var(--ink),0.06), transparent 70%);
     filter:blur(30px);
     animation:fogdrift 40s ease-in-out infinite alternate;
   }
@@ -57,14 +51,11 @@
     100%{transform:translate(2%,2%) scale(1.06);}
   }
   #snowCanvas{position:absolute; inset:0; width:100%; height:100%;}
-  .dove{position:absolute; width:46px; height:24px; opacity:0; filter:drop-shadow(0 0 6px rgba(0,0,0,0.4));}
-  .dove svg{width:100%;height:100%;}
-  .dove path{fill:none; stroke:rgba(230,230,228,0.55); stroke-width:2.2; stroke-linecap:round;}
 
   header{
     position:fixed; top:0; left:0; right:0; z-index:50;
     padding-top:env(safe-area-inset-top,0px);
-    background:linear-gradient(to bottom, rgba(6,6,6,0.92), rgba(6,6,6,0.6) 70%, transparent);
+    background:linear-gradient(to bottom, rgba(var(--bg-rgb),0.92), rgba(var(--bg-rgb),0.6) 70%, transparent);
     backdrop-filter:blur(10px);
     border-bottom:1px solid transparent;
     transition:border-color .3s;
@@ -82,9 +73,9 @@
     border-radius:3px; border:1px solid var(--border-2); cursor:pointer;
     transition:all .2s; white-space:nowrap; background:transparent; color:var(--fg);
   }
-  .btn:hover{border-color:var(--accent); background:rgba(255,255,255,0.04);}
-  .btn-solid{background:var(--fg); color:#060606; border-color:var(--fg);}
-  .btn-solid:hover{background:var(--accent-dim); border-color:var(--accent-dim); opacity:.92;}
+  .btn:hover{border-color:var(--fg); background:rgba(var(--ink),0.04);}
+  .btn-solid{background:var(--btn); color:var(--btn-fg); border-color:var(--btn);}
+  .btn-solid:hover{background:var(--btn-hover); border-color:var(--btn-hover);}
   .btn-sm{padding:8px 16px; font-size:12px;}
   @media (max-width:900px){.navlinks{display:none;}}
 
@@ -96,11 +87,11 @@
     text-transform:uppercase; color:var(--muted); border:1px solid var(--border); padding:7px 14px;
     border-radius:30px; margin-bottom:28px;
   }
-  .kicker .dot{width:6px;height:6px;border-radius:50%;background:#e8e8e4; box-shadow:0 0 8px #fff; animation:pulse 2s infinite;}
+  .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--em); box-shadow:0 0 8px var(--em); animation:pulse 2s infinite;}
   @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
   .hero .wrap{width:100%;}
   .hero h1{font-size:clamp(40px,7vw,84px); line-height:1.02; font-weight:400; max-width:900px; letter-spacing:-0.01em;}
-  .hero h1 em{font-style:italic; color:var(--muted);}
+  .hero h1 em{font-style:italic; color:var(--em);}
   .hero p.lead{margin-top:26px; max-width:560px; font-size:17px; line-height:1.65; color:var(--muted);}
   .hero-ctas{display:flex; gap:14px; margin-top:38px; flex-wrap:wrap;}
 
@@ -109,21 +100,41 @@
   .eyebrow .n{font-family:'JetBrains Mono',monospace; color:var(--muted);}
   .eyebrow::after{content:"";flex:1;height:1px;background:var(--border);}
   h2.title{font-size:clamp(30px,4vw,48px); font-weight:400; line-height:1.1; max-width:680px;}
-  h2.title .fade{color:var(--muted-2);}
+  h2.title .fade{color:var(--em);}
   p.sub{color:var(--muted); font-size:15.5px; line-height:1.7; max-width:560px; margin-top:18px;}
 
-  .method-grid{margin-top:60px; display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); border:1px solid var(--border);}
-  @media (max-width:900px){.method-grid{grid-template-columns:1fr 1fr;}}
-  @media (max-width:560px){.method-grid{grid-template-columns:1fr;}}
-  .method-grid.three{grid-template-columns:repeat(3,1fr);}
-  @media (max-width:900px){.method-grid.three{grid-template-columns:1fr;}}
-  .method-card{background:var(--bg); padding:34px 26px; transition:background .25s;}
-  .method-card:hover{background:var(--bg-elev);}
-  .method-card .idx{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted-2); display:flex; justify-content:space-between;}
-  .method-card h3{font-size:19px; margin:22px 0 10px; font-weight:400;}
-  .method-card p{font-size:13.8px; color:var(--muted); line-height:1.6;}
+  /* Steps: words only, in order */
+  .step .num{font-family:'Playfair Display',serif; font-style:italic; color:var(--em); line-height:1;}
+  .step h3{font-weight:400; line-height:1.15; margin:0;}
+  .step p{color:var(--muted); font-size:14.5px; line-height:1.7; margin:0;}
 
-  .pricing-grid{margin:60px auto 0; display:grid; grid-template-columns:1fr; max-width:520px; gap:22px;}
+  /* LIT X AMD: three columns, read left to right */
+  .trio{margin-top:76px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:64px;}
+  .trio .num{font-size:44px;}
+  .trio h3{font-size:22px; margin:20px 0 10px;}
+
+  /* Psychology: large lines, read top to bottom */
+  .lines{margin-top:64px;}
+  .lines .step{display:grid; grid-template-columns:90px minmax(0,1.1fr) minmax(0,1fr); gap:24px; align-items:baseline; padding:28px 0; border-top:1px solid var(--border);}
+  .lines .step:last-child{padding-bottom:0;}
+  .lines .num{font-size:22px;}
+  .lines h3{font-size:clamp(22px,2.3vw,28px);}
+
+  @media (max-width:900px){
+    .trio{grid-template-columns:minmax(0,1fr); gap:44px; margin-top:56px;}
+    .trio .step{display:grid; grid-template-columns:64px minmax(0,1fr); column-gap:12px; align-items:baseline;}
+    .trio .num{font-size:32px;}
+    .trio h3{margin:0 0 10px;}
+    .trio p{grid-column:2;}
+    .lines .step{grid-template-columns:64px minmax(0,1fr); gap:8px 12px; padding:24px 0;}
+    .lines p{grid-column:2;}
+  }
+  @media (max-width:560px){
+    .trio .step, .lines .step{grid-template-columns:44px minmax(0,1fr);}
+    .trio .num{font-size:28px;} .trio h3{font-size:21px;}
+  }
+
+  .pricing-grid{margin:60px auto 0; display:grid; grid-template-columns:minmax(0,1fr); gap:22px;}
   .price-card{border:1px solid var(--border); padding:40px 34px; position:relative; background:var(--bg-elev); display:flex; flex-direction:column;}
   .price-card.premium{border-color:var(--border-2); background:var(--bg-elev-2);}
   .price-card .tag{position:absolute; top:28px; right:34px; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted-2); border:1px solid var(--border); padding:4px 10px; border-radius:20px;}
@@ -139,7 +150,22 @@
   .price-card li::before{content:"—"; color:var(--muted-2); flex-shrink:0;}
 
 
-  .pill{display:inline-block; font-size:10.5px; padding:3px 9px; border:1px solid var(--border-2); border-radius:20px; color:var(--muted);}
+
+  /* Pricing: words only, the price on the left and what you get beside it */
+  .price-card.split{padding:0; border:0; background:none; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:80px; align-items:start;}
+  .split .offer h3{font-size:27px; line-height:1.1; margin:14px 0 10px;}
+  .split .offer .desc{font-size:14.5px; line-height:1.6; margin:0;}
+  .split .offer .amount{font-size:clamp(60px,6.5vw,80px); line-height:1; letter-spacing:-.02em; margin:34px 0 28px;}
+  .split .offer .amount span{font-size:14px; letter-spacing:0; margin-left:10px;}
+  .split .offer .btn{padding:16px 30px; font-size:14px;}
+  .split ul{margin:0; border-bottom:1px solid var(--border);}
+  .split li, .split li:first-child{font-size:14.5px; line-height:1.6; padding:14px 0; border-top:1px solid var(--border);}
+  .split li::before{content:none;}
+  @media (max-width:820px){
+    .price-card.split{grid-template-columns:minmax(0,1fr); gap:48px;}
+    .split .offer .amount{margin:34px 0 28px;}
+  }
+  @media (max-width:560px){.split .offer .btn{width:100%;}}
 
   .faq-list{margin-top:50px; max-width:760px;}
   .faq-item{border-top:1px solid var(--border); padding:22px 0;}
@@ -161,6 +187,36 @@
   .foot-legal{margin-top:30px; border-top:1px solid var(--border); padding-top:22px; font-size:12px; line-height:1.6;}
 
   @media (prefers-color-scheme: light){ :root:not([data-theme="light"]){} }
+
+  /* Hero chart */
+  .hero .wrap{display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:44px; align-items:center;}
+  .setup{width:100%; height:auto; overflow:visible;}
+  .setup path, .setup .price{fill:none; stroke-linecap:round; stroke-linejoin:round;}
+  .setup .grid{stroke:rgba(var(--ink),.07); stroke-width:.8;}
+  .setup .level{stroke:rgba(var(--ink),.66); stroke-width:1.4; stroke-linecap:butt; stroke-dasharray:1 2;}
+  .setup .price, .setup .head{stroke:var(--fg); stroke-width:2.3;}
+  .setup rect, .setup text, .setup .head{transition:opacity .7s;}
+  .setup .z1{fill:rgba(var(--ink),.2);}
+  .setup .z2{fill:rgba(var(--ink),.26);}
+  .setup .z3{fill:rgba(var(--ink),.3);}
+  .setup .z4{fill:rgba(var(--ink),.12);}
+  .setup text{font-family:'Inter',sans-serif; font-weight:600; font-style:italic; font-size:13px; fill:var(--fg); text-anchor:middle;}
+  .setup .tip{fill:var(--fg); filter:drop-shadow(0 0 7px var(--fg)); opacity:0; transition:opacity .6s;}
+  .setup.drawing .tip{opacity:1;}
+  .setup .wait{opacity:0;}
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr); gap:36px;}
+    .hero{padding-top:110px;}
+  }
+  @media (max-width:640px){
+    .setup text{font-size:16px;}
+    .setup .price, .setup .head{stroke-width:2.8;}
+    .setup .level{stroke-width:1.8;}
+    .hero .kicker{margin-bottom:8px;}
+    .hero h1{margin:20px 0 0;}
+    .hero p.lead{margin-top:18px; font-size:16px;}
+    .hero-ctas{margin-top:24px;}
+  }
 </style>
 </head>
 <body>
@@ -174,7 +230,7 @@
   <nav>
     <a href="#top" class="logo">ARETÉ</a>
     <div class="navlinks">
-      <a href="#strategy">My Strategy</a>
+      <a href="#strategy">LIT X AMD</a>
       <a href="#psychology">Psychology</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
@@ -189,34 +245,54 @@
 
   <section class="hero" style="border-top:none; padding-bottom:40px;">
     <div class="wrap">
+      <div>
       <div class="kicker"><span class="dot"></span> 1-1 seats limited</div>
       <h1>Trade with <em>Areté</em>.</h1>
       <p class="lead">Areté is a day-trading community that provides personalized 1-on-1 mentorship for traders at all experience levels, from beginners to experienced futures traders.</p>
       <div class="hero-ctas">
         <a class="btn btn-solid" id="heroJoinBtn" href="#pricing">Join</a>
       </div>
+      </div>
+      <svg class="setup" id="setupChart" viewBox="500 350 620 408" role="img" aria-label="Price drawing: a climb that takes the highs, a drop that sweeps the lows, a return into the zone at the top, then a sell-off">
+        <defs>
+          <radialGradient id="gridFade"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+          <mask id="gridMask" maskUnits="userSpaceOnUse" x="485" y="340" width="645" height="425"><rect x="485" y="340" width="645" height="425" fill="url(#gridFade)"/></mask>
+        </defs>
+        <path class="grid" mask="url(#gridMask)" d="M530 340V765M610 340V765M690 340V765M770 340V765M850 340V765M930 340V765M1010 340V765M1090 340V765M485 390H1130M485 470H1130M485 550H1130M485 630H1130M485 710H1130"/>
+        <rect class="z1" data-at="0.3868" x="800" y="361" width="210" height="31.7"/>
+        <rect class="z2" data-at="0.6005" x="913" y="570" width="16" height="40"/>
+        <rect class="z3" data-at="0.7803" x="1010" y="367" width="50" height="10"/>
+        <rect class="z4" data-at="0.7803" x="1010" y="377" width="50" height="236.7"/>
+        <path class="level" data-from="0.0138" data-to="0.2609" pathLength="1" d="M523.7 609.3H700"/><text data-at="0.2861" x="718" y="613.9">IDM</text><path class="level" data-from="0.3113" data-to="0.5594" pathLength="1" d="M736 609.3H913"/>
+        <path class="level" data-from="0.1872" data-to="0.2451" pathLength="1" d="M702 400.3H733"/><text data-at="0.2788" x="751" y="404.9">IDM</text><path class="level" data-from="0.3125" data-to="0.3705" pathLength="1" d="M769 400.3H800"/>
+        <path class="level" data-from="0.3705" data-to="0.7803" pathLength="1" d="M799.5 376.3H1010"/>
+        <path class="level" data-from="0.4238" data-to="0.5628" pathLength="1" d="M815.7 399.3H887"/><text data-at="0.5979" x="905" y="403.9">IDM</text><path class="level" data-from="0.6330" data-to="0.7724" pathLength="1" d="M923 399.3H994.5"/>
+        <polyline class="price" points="508,605.5 523.7,587.5 523.7,609 540,587 556.5,603.7 572.5,523 572.8,539 588.5,521.5 589,539.5 605,489.5 621.3,528 638,510 653.5,468.3 653.7,503.5 670,460 686,494.5 702,400.5 702.3,482.3 718.5,440.3 734.7,522.5 750.5,490 750.8,520.8 750.8,483 767,517.5 767,478.7 783.3,522.5 799.5,360.5 815.6,466.5 815.7,398.5 832,566 848,531.5 864.4,564.7 864.4,530.7 880.5,566.5 896.7,528.3 912.8,613.7 912.8,478.7 929,575.7 929,507.5 945.3,542.5 961.4,424 961.4,455.5 961.4,427 977.7,461.5 977.7,422.3 994,460.5 1010,375.5 1042.5,725.5 1058.7,635.3 1075,674.7 1075,633.5 1091.2,670.5 1091.2,632.3 1107.3,747"/>
+        <path class="head" data-at="0.1081" d="M630.5 510.3L638 510L638 517"/>
+        <path class="head" data-at="1" d="M1102 743L1107.3 747L1112 741.5"/>
+        <circle class="tip" r="4.5"/>
+      </svg>
     </div>
   </section>
 
   <section id="strategy">
     <div class="wrap">
-      <div class="eyebrow"><span class="n">01</span> My Strategy</div>
-      <h2 class="title">Learn my advanced<span class="fade"> AMD Strategy.</span></h2>
-      <p class="sub">My advanced AMD (Accumulation–Manipulation–Distribution) trading strategy is taught through a structured lecture vault you work through in order, with homework assigned after each one so the concept actually sticks before you trade it live.</p>
-      <div class="method-grid three">
-        <div class="method-card">
-          <div class="idx"><span>01</span><span>Watch</span></div>
+      <div class="eyebrow"><span class="n">01</span> Learn LIT X AMD</div>
+      <h2 class="title">Learn<span class="fade"> LIT X AMD</span></h2>
+      <p class="sub">LIT (Liquidity Inducement Theory X Accumulation–Manipulation–Distribution) is taught through structured lessons. Get access to video breakdowns and a private community for traders who want to understand why the market moves in its direction.</p>
+      <div class="trio">
+        <div class="step">
+          <div class="num">1</div>
           <h3>Lecture videos</h3>
-          <p>Each stage of my Advanced AMD strategy gets its own lecture, broken into short, rewatchable segments in the vault.</p>
+          <p>Each stage of LIT X AMD gets its own lecture, broken into short, rewatchable segments in the vault.</p>
         </div>
-        <div class="method-card">
-          <div class="idx"><span>02</span><span>Apply</span></div>
+        <div class="step">
+          <div class="num">2</div>
           <h3>Homework, every lecture</h3>
           <p>Every lecture comes with an assignment: mark up charts, identify the phase, or journal a setup. I review it before you move to the next one.</p>
         </div>
-        <div class="method-card">
-          <span class="pill" style="margin-bottom:14px; display:inline-block;">1-1 Only</span>
-          <div class="idx"><span>03</span><span>Refine</span></div>
+        <div class="step">
+          <div class="num">3</div>
           <h3>1-on-1 or journal review</h3>
           <p>Depending on your tier, we go over your homework and journal weekly in a private call, or you get feedback directly in your journal.</p>
         </div>
@@ -229,24 +305,24 @@
       <div class="eyebrow"><span class="n">02</span> Psychology</div>
       <h2 class="title">Trading is a mental game —<span class="fade"> we train for that too.</span></h2>
       <p class="sub">Strategy only gets you so far. Most losses come from the moment after the plan breaks — revenge trades, moved stops, oversized positions. Psychology work is built into the mentorship, not sold as a separate add-on.</p>
-      <div class="method-grid">
-        <div class="method-card">
-          <div class="idx"><span>01</span><span>Identify</span></div>
+      <div class="lines">
+        <div class="step">
+          <div class="num">1</div>
           <h3>Spot your patterns</h3>
           <p>We find the specific habits that are actually costing you — revenge trading, moving stops, oversizing after a loss — by reading it straight out of your journal.</p>
         </div>
-        <div class="method-card">
-          <div class="idx"><span>02</span><span>Reframe</span></div>
+        <div class="step">
+          <div class="num">2</div>
           <h3>Change the story</h3>
           <p>Most self-sabotage comes from a belief, not a lack of skill. We work through what's actually driving the impulsive decision in the moment.</p>
         </div>
-        <div class="method-card">
-          <div class="idx"><span>03</span><span>Build</span></div>
+        <div class="step">
+          <div class="num">3</div>
           <h3>Daily discipline habits</h3>
           <p>Simple routines and checklists — reviewed in your daily market recap — that keep emotion out of execution before it costs you money.</p>
         </div>
-        <div class="method-card">
-          <div class="idx"><span>04</span><span>Support</span></div>
+        <div class="step">
+          <div class="num">4</div>
           <h3>Ongoing accountability</h3>
           <p>Regular check-ins so a slip back into old habits gets caught in days, not months.</p>
         </div>
@@ -260,12 +336,14 @@
       <h2 class="title">Choose your path.</h2>
       <p class="sub">Roles are granted inside Discord after you apply.</p>
       <div class="pricing-grid">
-        <div class="price-card premium">
-          <span class="tag">1-on-1</span>
+        <div class="price-card split">
+          <div class="offer">
           <div class="role">Discord role · 1-on-1 Mentorship</div>
           <h3>1-on-1 Mentorship</h3>
           <div class="desc">Full mentorship — your trades, your journal, every week.</div>
           <div class="amount">$450<span> one-time</span></div>
+          <a class="btn btn-solid" id="oneOnOneCheckoutBtn" href="https://whop.com/aretepoi/1-1-20/" target="_blank" rel="noopener">Apply for 1-on-1 Mentorship</a>
+          </div>
           <ul>
             <li>Video lectures</li>
             <li>Your own private journal</li>
@@ -274,7 +352,6 @@
             <li>Weekly journal reviews</li>
             <li>Lecture homework reviewed directly</li>
           </ul>
-          <a class="btn btn-solid" id="oneOnOneCheckoutBtn" href="https://whop.com/aretepoi/1-1-20/" target="_blank" rel="noopener">Apply for 1-on-1 Mentorship</a>
         </div>
       </div>
     </div>
@@ -322,7 +399,7 @@
         <p style="max-width:300px; color:var(--muted-2);">A private 1-on-1 day-trading mentorship. A proven strategy, one mentor.</p>
       </div>
       <div class="foot-links">
-        <a href="#strategy">My Strategy</a>
+        <a href="#strategy">LIT X AMD</a>
         <a href="#psychology">Psychology</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
@@ -337,77 +414,97 @@
 
 
 <script>
+// Snowfall: soft flakes at different distances, tumbling and drifting on a slow, shifting wind.
 (function(){
-  const canvas = document.getElementById('snowCanvas');
-  const ctx = canvas.getContext('2d');
-  let w,h,flakes=[];
-  const COUNT = window.innerWidth < 700 ? 70 : 140;
+  const canvas = document.getElementById('snowCanvas'), ctx = canvas.getContext('2d');
+  const color = getComputedStyle(document.documentElement).getPropertyValue('--snow').trim();
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rand = (a,b) => a + Math.random()*(b-a);
+  let w, h, flakes = [];
 
-  function resize(){ w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
-  window.addEventListener('resize', resize);
-  resize();
+  // Pre-drawn flakes. Real snow falls as ragged clumps of tiny crystals, so each one is
+  // grown from many small specks and needles; close flakes use a soft out-of-focus version.
+  const SIZE = 96;
+  function sprite(draw){
+    const c = document.createElement('canvas'); c.width = c.height = SIZE;
+    const x = c.getContext('2d'); x.translate(SIZE/2, SIZE/2); draw(x); return c;
+  }
+  function puff(x, px, py, r, a){
+    const g = x.createRadialGradient(px,py,0,px,py,r);
+    g.addColorStop(0, `rgba(${color},${a})`); g.addColorStop(.5, `rgba(${color},${a*.55})`); g.addColorStop(1, `rgba(${color},0)`);
+    x.fillStyle = g; x.beginPath(); x.arc(px,py,r,0,7); x.fill();
+  }
+  const sharp = Array.from({length:10}, () => sprite(x => {
+    const specks = [[0,0]], stretch = rand(.8,1);
+    puff(x, 0, 0, 34, .7);
+    x.lineCap = 'round';
+    for(let i=0;i<46;i++){
+      const from = specks[Math.floor(Math.random()*specks.length)], a = rand(0,6.28), d = rand(4,10);
+      const px = from[0]+Math.cos(a)*d, py = from[1]+Math.sin(a)*d*stretch;
+      if(Math.hypot(px,py) > 36) continue;
+      specks.push([px,py]);
+      puff(x, px, py, rand(4,9), rand(.3,.65));
+      const n = rand(0,6.28), l = rand(3,7);
+      x.strokeStyle = `rgba(${color},${rand(.25,.6)})`; x.lineWidth = rand(.8,1.8);
+      x.beginPath(); x.moveTo(px-Math.cos(n)*l, py-Math.sin(n)*l); x.lineTo(px+Math.cos(n)*l, py+Math.sin(n)*l); x.stroke();
+    }
+  }));
+  const blurred = Array.from({length:4}, () => sprite(x => {
+    puff(x, 0, 0, 40, .5);
+    for(let i=0;i<4;i++){ const a = rand(0,6.28), d = rand(6,16); puff(x, Math.cos(a)*d, Math.sin(a)*d, rand(18,28), .28); }
+  }));
 
-  function makeFlake(){
+  function flake(anywhere){
+    const near = Math.pow(Math.random(), 1.7);           // 0 = far away, 1 = right in front of you
+    const soft = near > .8;
+    const set = soft ? blurred : sharp;
     return {
-      x: Math.random()*w, y: Math.random()*h,
-      r: Math.random()*2.2 + 0.6, speed: Math.random()*0.6 + 0.25,
-      drift: Math.random()*0.6 - 0.3, sway: Math.random()*Math.PI*2,
-      swaySpeed: Math.random()*0.012 + 0.004, opacity: Math.random()*0.5 + 0.25
+      near, x: rand(-40,w+40), y: anywhere ? rand(0,h) : rand(-60,-20),
+      size: soft ? 22 + (near-.8)*60 : 6.5 + near*16,
+      fall: (20 + near*62)*rand(.85,1.15),
+      sway: rand(6,14)*(.4+near), phase: rand(0,6.28), rate: rand(.5,1.2),
+      angle: rand(0,6.28), spin: rand(-.7,.7), tumble: rand(.5,1.5),
+      alpha: soft ? .42 : .6 + near*.4,
+      img: set[Math.floor(Math.random()*set.length)]
     };
   }
-  for(let i=0;i<COUNT;i++) flakes.push(makeFlake());
-
-  function tick(){
+  function resize(){
+    const oldW = w, dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    canvas.width = w*dpr; canvas.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    if(w !== oldW) flakes = Array.from({length: Math.round(Math.min(115, 34 + w*h/14500))}, () => flake(true));
+    if(still) draw(0, 0);
+  }
+  function draw(t, dt){
+    const gust = Math.sin(t*.11)*14 + Math.sin(t*.27+2)*9 + 7;
     ctx.clearRect(0,0,w,h);
-    ctx.fillStyle = '#f4f4f2';
-    for(const f of flakes){
-      f.sway += f.swaySpeed;
-      f.x += f.drift + Math.sin(f.sway)*0.3;
-      f.y += f.speed;
-      if(f.y > h+5){ f.y = -5; f.x = Math.random()*w; }
-      if(f.x > w+5) f.x = -5;
-      if(f.x < -5) f.x = w+5;
-      ctx.globalAlpha = f.opacity;
-      ctx.beginPath();
-      ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
+    flakes.forEach((f,i) => {
+      // Nearby flakes ride similar air currents, and each slows as it turns flat to the fall
+      const wind = gust + Math.sin(f.y*.006 + t*.35)*11 + Math.sin(f.x*.004 - t*.22)*7;
+      const face = Math.sin(t*f.tumble + f.phase);
+      f.y += f.fall*(1 - face*.16)*dt;
+      f.x += wind*(.3+f.near)*dt;
+      f.angle += f.spin*dt;
+      if(f.y > h+20) f = flakes[i] = flake(false);
+      if(f.x > w+50) f.x = -45; else if(f.x < -50) f.x = w+45;
+      const x = f.x + (Math.sin(t*f.rate + f.phase) + Math.sin(t*f.rate*2.3 + f.phase*3)*.35)*f.sway;
+      ctx.save();
+      ctx.globalAlpha = f.alpha;
+      ctx.translate(x, f.y); ctx.rotate(f.angle); ctx.scale(1, .86 + face*.14);
+      ctx.drawImage(f.img, -f.size/2, -f.size/2, f.size, f.size);
+      ctx.restore();
+    });
+  }
+  addEventListener('resize', resize);
+  resize();
+  let last = null, time = 0;
+  function tick(now){
+    const dt = last === null ? 0 : Math.min((now-last)/1000, .05);
+    last = now; time += dt;
+    draw(time, dt);
     requestAnimationFrame(tick);
   }
-  tick();
-})();
-
-(function(){
-  const container = document.getElementById('atmosphere');
-  function spawnDove(){
-    const dove = document.createElement('div');
-    dove.className = 'dove';
-    const startY = 8 + Math.random()*55;
-    const duration = 16 + Math.random()*10;
-    const goingRight = Math.random() > 0.5;
-    dove.style.top = startY + 'vh';
-    dove.innerHTML = '<svg viewBox="0 0 46 24"><path d="M2,12 C8,2 14,2 23,11 C32,2 38,2 44,12"/></svg>';
-    container.appendChild(dove);
-
-    const endX = goingRight ? (window.innerWidth + 80) : -80;
-    const startX = goingRight ? -60 : window.innerWidth + 60;
-    const flip = goingRight ? '' : 'scaleX(-1) ';
-    const midDrift = (Math.random()*40 - 20);
-
-    dove.animate([
-      { transform: flip + `translate(0px, 0px)`, opacity: 0 },
-      { transform: flip + `translate(${(endX-startX)*0.15}px, ${-20-midDrift}px)`, opacity: 0.8, offset:0.15 },
-      { transform: flip + `translate(${(endX-startX)*0.85}px, ${-10+midDrift}px)`, opacity: 0.8, offset:0.85 },
-      { transform: flip + `translate(${endX-startX}px, -30px)`, opacity: 0 }
-    ], { duration: duration*1000, easing:'ease-in-out' }).onfinish = () => dove.remove();
-  }
-  function loop(){
-    spawnDove();
-    if(Math.random() > 0.55) setTimeout(spawnDove, 900 + Math.random()*1200);
-    setTimeout(loop, 14000 + Math.random()*16000);
-  }
-  setTimeout(loop, 3000);
+  if(!still) requestAnimationFrame(tick);
 })();
 
 window.addEventListener('scroll', () => {
@@ -427,6 +524,41 @@ document.querySelectorAll('.faq-item').forEach(item => {
   });
 });
 
+// Hero chart: draws itself once on load, then stays on screen.
+// data-at / data-from / data-to are how far along the price line (0 to 1) each piece shows up.
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const DURATION = 10000;
+  const svg = document.getElementById('setupChart'), line = svg.querySelector('.price'), tip = svg.querySelector('.tip');
+  const total = line.getTotalLength();
+  const parts = [...svg.querySelectorAll('[data-at]')], levels = [...svg.querySelectorAll('.level')];
+  parts.forEach(el => el.classList.add('wait'));
+  levels.forEach(el => el.style.strokeDashoffset = 1);
+  line.style.strokeDasharray = total + ' ' + (total+20);
+  line.style.strokeDashoffset = total;
+  line.style.opacity = 0;
+  let t = -500, last = null;
+  function frame(now){
+    if(last !== null) t += Math.min(now-last, 50);
+    last = now;
+    if(t >= 0){
+      const k = Math.min(t/DURATION, 1), done = (k + k*k*(3-2*k)) / 2;
+      line.style.opacity = 1;
+      line.style.strokeDashoffset = total * (1-done);
+      const p = line.getPointAtLength(total*done);
+      tip.setAttribute('cx', p.x); tip.setAttribute('cy', p.y);
+      svg.classList.toggle('drawing', k < 1);
+      parts.forEach(el => { if(done >= +el.dataset.at) el.classList.remove('wait'); });
+      levels.forEach(el => {
+        const a = +el.dataset.from, b = +el.dataset.to;
+        el.style.strokeDashoffset = 1 - Math.max(0, Math.min(1, (done-a)/(b-a)));
+      });
+      if(k === 1){ line.style.strokeDasharray = 'none'; return; }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>
