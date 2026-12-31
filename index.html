@@ -193,8 +193,8 @@
   .setup{width:100%; height:auto; overflow:visible;}
   .setup path, .setup .price{fill:none; stroke-linecap:round; stroke-linejoin:round;}
   .setup .grid{stroke:rgba(var(--ink),.07); stroke-width:.8;}
-  .setup .level{stroke:rgba(var(--ink),.66); stroke-width:1.4; stroke-linecap:butt; stroke-dasharray:1 2;}
-  .setup .price, .setup .head{stroke:var(--fg); stroke-width:2.3;}
+  .setup .level{stroke:rgba(var(--ink),.66); stroke-width:1; stroke-linecap:butt; stroke-dasharray:1 2;}
+  .setup .price, .setup .head{stroke:var(--fg); stroke-width:1.6;}
   .setup rect, .setup text, .setup .head{transition:opacity .7s;}
   .setup .z1{fill:rgba(var(--ink),.2);}
   .setup .z2{fill:rgba(var(--ink),.26);}
@@ -210,8 +210,8 @@
   }
   @media (max-width:640px){
     .setup text{font-size:16px;}
-    .setup .price, .setup .head{stroke-width:2.8;}
-    .setup .level{stroke-width:1.8;}
+    .setup .price, .setup .head{stroke-width:2;}
+    .setup .level{stroke-width:1.3;}
     .hero .kicker{margin-bottom:8px;}
     .hero h1{margin:20px 0 0;}
     .hero p.lead{margin-top:18px; font-size:16px;}
@@ -259,17 +259,16 @@
           <mask id="gridMask" maskUnits="userSpaceOnUse" x="485" y="340" width="645" height="425"><rect x="485" y="340" width="645" height="425" fill="url(#gridFade)"/></mask>
         </defs>
         <path class="grid" mask="url(#gridMask)" d="M530 340V765M610 340V765M690 340V765M770 340V765M850 340V765M930 340V765M1010 340V765M1090 340V765M485 390H1130M485 470H1130M485 550H1130M485 630H1130M485 710H1130"/>
-        <rect class="z1" data-at="0.3868" x="800" y="361" width="210" height="31.7"/>
-        <rect class="z2" data-at="0.6005" x="913" y="570" width="16" height="40"/>
-        <rect class="z3" data-at="0.7803" x="1010" y="367" width="50" height="10"/>
-        <rect class="z4" data-at="0.7803" x="1010" y="377" width="50" height="236.7"/>
-        <path class="level" data-from="0.0138" data-to="0.2609" pathLength="1" d="M523.7 609.3H700"/><text data-at="0.2861" x="718" y="613.9">IDM</text><path class="level" data-from="0.3113" data-to="0.5594" pathLength="1" d="M736 609.3H913"/>
-        <path class="level" data-from="0.1872" data-to="0.2451" pathLength="1" d="M702 400.3H733"/><text data-at="0.2788" x="751" y="404.9">IDM</text><path class="level" data-from="0.3125" data-to="0.3705" pathLength="1" d="M769 400.3H800"/>
-        <path class="level" data-from="0.3705" data-to="0.7803" pathLength="1" d="M799.5 376.3H1010"/>
-        <path class="level" data-from="0.4238" data-to="0.5628" pathLength="1" d="M815.7 399.3H887"/><text data-at="0.5979" x="905" y="403.9">IDM</text><path class="level" data-from="0.6330" data-to="0.7724" pathLength="1" d="M923 399.3H994.5"/>
-        <polyline class="price" points="508,605.5 523.7,587.5 523.7,609 540,587 556.5,603.7 572.5,523 572.8,539 588.5,521.5 589,539.5 605,489.5 621.3,528 638,510 653.5,468.3 653.7,503.5 670,460 686,494.5 702,400.5 702.3,482.3 718.5,440.3 734.7,522.5 750.5,490 750.8,520.8 750.8,483 767,517.5 767,478.7 783.3,522.5 799.5,360.5 815.6,466.5 815.7,398.5 832,566 848,531.5 864.4,564.7 864.4,530.7 880.5,566.5 896.7,528.3 912.8,613.7 912.8,478.7 929,575.7 929,507.5 945.3,542.5 961.4,424 961.4,455.5 961.4,427 977.7,461.5 977.7,422.3 994,460.5 1010,375.5 1042.5,725.5 1058.7,635.3 1075,674.7 1075,633.5 1091.2,670.5 1091.2,632.3 1107.3,747"/>
-        <path class="head" data-at="0.1081" d="M630.5 510.3L638 510L638 517"/>
-        <path class="head" data-at="1" d="M1102 743L1107.3 747L1112 741.5"/>
+        <rect class="z1" data-at="0.3618" x="771.1" y="361" width="231.6" height="31.7"/>
+        <rect class="z2" data-at="0.5580" x="885.2" y="570" width="31.7" height="40"/>
+        <rect class="z3" data-at="0.7702" x="1002.7" y="367" width="50" height="10"/>
+        <rect class="z4" data-at="0.7702" x="1002.7" y="377" width="50" height="236.7"/>
+        <path class="level" data-from="0.0140" data-to="0.2585" pathLength="1" d="M527.3 609H687.8"/><text data-at="0.2859" x="705.8" y="613.6">IDM</text><path class="level" data-from="0.3133" data-to="0.5580" pathLength="1" d="M723.8 609H884.4"/>
+        <path class="level" data-from="0.1910" data-to="0.2445" pathLength="1" d="M670.4 400.5H700.5"/><text data-at="0.2765" x="718.5" y="405.1">IDM</text><path class="level" data-from="0.3084" data-to="0.3618" pathLength="1" d="M736.5 400.5H766.5"/>
+        <path class="level" data-from="0.3618" data-to="0.7702" pathLength="1" d="M771.1 376.3H1002.7"/>
+        <path class="level" data-from="0.4180" data-to="0.5625" pathLength="1" d="M799 398.5H881"/><text data-at="0.5942" x="899.0" y="403.1">IDM</text><path class="level" data-from="0.6259" data-to="0.7702" pathLength="1" d="M917 398.5H998.9"/>
+        <polyline class="price" points="508,605.5 517.5,587.5 527.3,609 537.1,587 546.5,603.7 560.1,523 569.5,539.5 579.2,519 588.9,539.5 600.5,489.5 611.3,528 623.5,468.3 634.2,503.5 645.4,460 655.9,494.5 670.4,400.5 684,482.3 695.1,440.3 708.7,522.5 719.7,483 730.2,517.5 741.1,478.7 752.3,522.5 771.1,360.5 786.3,466.5 799,398.5 818.2,566 828.8,531.5 839.3,564.7 849.9,530.7 860.5,566.5 871.4,528.3 885.2,613.7 902.3,478.7 916.9,575.7 929.7,507.5 940.3,542.5 956.3,424 967.1,461.5 978,422.3 988.8,460.5 1002.7,375.5 1033.6,725.5 1047.7,635.3 1058.6,674.7 1069.7,633.5 1080.4,670.5 1091.2,632.3 1107,747"/>
+        <path class="head" data-at="1" d="M1111.3 740.2L1107 747L1101.1 741.6"/>
         <circle class="tip" r="4.5"/>
       </svg>
     </div>
@@ -528,7 +527,7 @@ document.querySelectorAll('.faq-item').forEach(item => {
 // data-at / data-from / data-to are how far along the price line (0 to 1) each piece shows up.
 (function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const DURATION = 10000;
+  const DURATION = 7000;
   const svg = document.getElementById('setupChart'), line = svg.querySelector('.price'), tip = svg.querySelector('.tip');
   const total = line.getTotalLength();
   const parts = [...svg.querySelectorAll('[data-at]')], levels = [...svg.querySelectorAll('.level')];
