@@ -217,6 +217,35 @@
     .hero p.lead{margin-top:18px; font-size:16px;}
     .hero-ctas{margin-top:24px;}
   }
+
+  /* Section drawings, drawn as you scroll to them */
+  h2.title{font-size:clamp(34px,4.8vw,60px); line-height:1.06; letter-spacing:-.012em;}
+  .intro{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:72px; align-items:center;}
+  .sketch{width:100%; height:auto; overflow:visible;}
+  .sketch path{fill:none; stroke-linecap:round; stroke-linejoin:round;}
+  .sketch .ink{stroke:var(--fg); stroke-width:1.7;}
+  .sketch .mark{stroke:rgba(var(--ink),.5); stroke-width:1; stroke-dasharray:4 5;}
+  .sketch .zone{fill:rgba(var(--ink),.08);}
+  .sketch .zone.deep{fill:rgba(var(--ink),.2);}
+  .sketch text{font-family:'Playfair Display',Georgia,serif; font-style:italic; font-size:17px; fill:var(--muted);}
+  .sketch rect, .sketch text{transition:opacity .7s;}
+  .sketch .wait{opacity:0;}
+  @media (max-width:900px){.intro{grid-template-columns:minmax(0,1fr); gap:44px;} .sketch{max-width:520px;}}
+  @media (max-width:640px){.sketch text{font-size:20px;} .sketch .ink{stroke-width:2.1;}}
+
+  /* The end of the page: solid black, with the line running edge to edge */
+  .cta-band, footer, header.on-black{
+    --bg:#0e0e0e; --bg-rgb:14,14,14; --fg:#f5f5f3; --ink:245,245,243; --muted:#bdbdb9; --muted-2:#9a9a96;
+    --btn:#f5f5f3; --btn-hover:#d8d8d5; --btn-fg:#0e0e0e;
+    --border:rgba(var(--ink),.16); --border-2:rgba(var(--ink),.3); color:var(--fg);
+  }
+  .cta-band, footer{background:var(--bg);}
+  header.on-black{background:linear-gradient(to bottom, rgba(var(--bg-rgb),.95), rgba(var(--bg-rgb),.8));}
+  .cta-band{border-top:0; padding:70px 0 130px;}
+  .cta-band h2{font-size:clamp(46px,8vw,104px); line-height:1.02; margin:22px 0 0; letter-spacing:-.015em;}
+  .rise{display:block; width:100%; height:clamp(130px,20vw,260px); margin-bottom:70px; overflow:visible;}
+  .rise path{fill:none; stroke:var(--fg); stroke-width:1.7; stroke-linejoin:round; vector-effect:non-scaling-stroke;}
+  footer{position:relative; z-index:1; color:var(--muted-2);}
 </style>
 </head>
 <body>
@@ -248,7 +277,7 @@
       <div>
       <div class="kicker"><span class="dot"></span> 1-1 seats limited</div>
       <h1>Trade with <em>Areté</em>.</h1>
-      <p class="lead">Areté is a day-trading community that provides personalized 1-on-1 mentorship for traders at all experience levels, from beginners to experienced futures traders.</p>
+      <p class="lead">The Greeks had a word for living up to your full potential: areté. In trading, you earn it one disciplined decision at a time. We work with you <span style="white-space:nowrap">1-on-1</span> to get there, whether you’re a beginner or an experienced futures trader.</p>
       <div class="hero-ctas">
         <a class="btn btn-solid" id="heroJoinBtn" href="#pricing">Join</a>
       </div>
@@ -277,8 +306,18 @@
   <section id="strategy">
     <div class="wrap">
       <div class="eyebrow"><span class="n">01</span> Learn LIT X AMD</div>
+      <div class="intro"><div>
       <h2 class="title">Learn<span class="fade"> LIT X AMD</span></h2>
       <p class="sub">LIT (Liquidity Inducement Theory X Accumulation–Manipulation–Distribution) is taught through structured lessons. Get access to video breakdowns and a private community for traders who want to understand why the market moves in its direction.</p>
+      </div>
+      <svg class="sketch" viewBox="0 0 520 290" role="img" aria-label="Drawing: price ranges in accumulation, sweeps below the range in manipulation, then runs in distribution">
+        <rect class="zone" data-at="0" x="20" y="122" width="190" height="56"/>
+        <rect class="zone deep" data-at=".42" x="210" y="178" width="78" height="72"/>
+        <path class="mark" d="M20 178H300"/>
+        <path class="ink" pathLength="1" d="M20,150 45,128 70,174 98,126 124,172 150,130 176,173 202,128 236,246 256,212 274,240 318,112 336,146 370,78 390,108 428,42 446,70 494,12"/>
+        <text data-at=".12" x="20" y="106">Accumulation</text><text data-at=".46" x="210" y="276">Manipulation</text><text data-at=".8" x="410" y="140">Distribution</text>
+      </svg>
+      </div>
       <div class="trio">
         <div class="step">
           <div class="num">1</div>
@@ -302,8 +341,15 @@
   <section id="psychology">
     <div class="wrap">
       <div class="eyebrow"><span class="n">02</span> Psychology</div>
+      <div class="intro"><div>
       <h2 class="title">Trading is a mental game —<span class="fade"> we train for that too.</span></h2>
       <p class="sub">Strategy only gets you so far. Most losses come from the moment after the plan breaks — revenge trades, moved stops, oversized positions. Psychology work is built into the mentorship, not sold as a separate add-on.</p>
+      </div>
+      <svg class="sketch" viewBox="0 0 520 260" role="img" aria-label="Drawing: a tangled line that untangles into a calm, straight one">
+        <path class="ink" pathLength="1" d="M182.2,122.0 191.9,137.0 200.4,151.2 207.5,164.2 213.0,175.4 216.8,184.6 219.0,191.4 219.4,195.8 218.1,197.5 215.2,196.7 210.8,193.5 204.9,187.9 197.8,180.4 189.7,171.2 180.8,160.7 171.2,149.3 161.4,137.5 151.4,125.8 141.5,114.4 132.0,103.9 123.1,94.6 114.9,86.6 107.6,80.4 101.4,75.9 96.3,73.3 92.4,72.6 89.7,73.6 88.3,76.2 88.0,80.2 88.7,85.4 90.5,91.4 93.1,98.0 96.4,104.9 100.2,111.6 104.3,118.1 108.6,124.0 112.8,129.1 116.8,133.2 120.4,136.3 123.5,138.3 125.9,139.3 127.6,139.3 128.4,138.4 128.3,136.8 127.4,134.7 125.6,132.2 123.0,129.7 119.7,127.2 115.8,125.0 111.4,123.3 106.7,122.2 101.9,121.7 97.2,122.0 92.7,123.0 88.6,124.7 85.0,127.0 82.3,129.7 80.5,132.7 79.6,135.8 79.9,138.7 81.4,141.2 84.1,143.2 88.0,144.4 93.1,144.7 99.3,144.0 106.5,142.1 114.6,139.1 123.3,135.0 132.6,129.9 142.3,123.9 152.0,117.3 161.6,110.2 170.9,103.0 179.7,95.9 187.6,89.2 194.7,83.2 200.6,78.3 205.2,74.7 208.4,72.6 210.2,72.1 210.5,73.4 209.2,76.5 206.5,81.3 202.2,87.9 196.7,95.8 189.9,105.1 182.0,115.3 173.3,126.1 163.8,137.1 153.9,147.9 143.7,158.2 133.5,167.6 123.4,175.6 113.8,182.0 104.7,186.5 96.5,188.9 89.1,189.1 82.9,187.0 77.8,182.6 73.9,176.2 71.3,167.8 70.0,157.8 69.9,146.4 71.0,134.2 73.2,121.4 76.3,108.6 80.3,96.1 85.0,84.5 90.2,74.0 95.7,65.2 101.3,58.3 106.9,53.5 112.4,51.0 117.4,50.9 122.0,53.1 126.0,57.7 129.3,64.3 131.8,72.8 133.6,82.9 134.5,94.1 134.6,106.2 134.0,118.5 132.7,130.9 130.8,142.7 128.4,153.6 125.7,163.2 122.8,171.3 119.9,177.6 117.1,181.8 114.5,184.0 112.3,184.0 110.7,182.0 109.6,178.0 109.4,172.3 109.9,165.1 111.2,156.8 113.4,147.5 116.4,137.8 120.3,127.9 124.9,118.2 130.2,109.1 135.9,100.9 142.1,93.7 148.5,87.9 155.1,83.5 161.5,80.7 167.6,79.4 173.4,79.7 178.5,81.4 182.9,84.4 188.4,87.5 193.9,91.5 199.4,96.1 204.9,100.8 210.4,105.1 215.9,108.4 221.4,110.5 227.0,111.1 232.5,110.5 238.0,108.8 243.5,106.5 249.0,104.3 254.5,102.8 260.0,102.6 265.5,103.8 271.0,105.9 276.5,109.5 282.1,114.1 287.6,119.3 293.1,124.5 298.6,129.1 304.1,132.7 309.6,135.0 315.1,135.8 320.6,135.2 326.1,133.2 331.7,130.3 337.2,126.8 342.7,123.0 348.2,119.4 353.7,116.4 359.2,114.2 364.7,112.9 370.2,112.7 375.7,113.5 381.3,115.1 386.8,117.2 392.3,119.6 397.8,121.9 403.3,124.1 408.8,125.7 414.3,126.8 419.8,127.2 425.3,127.0 430.8,126.3 436.4,125.3 441.9,124.1 447.4,122.9 452.9,121.8 458.4,121.0 463.9,120.4 469.4,120.3 474.9,120.4 480.4,120.7 486.0,121.1 491.5,121.5 497.0,121.8 502.5,122.0 508.0,122.0"/>
+        <text data-at=".3" x="128" y="250" text-anchor="middle">Impulse</text><text data-at=".97" x="508" y="96" text-anchor="end">Discipline</text>
+      </svg>
+      </div>
       <div class="lines">
         <div class="step">
           <div class="num">1</div>
@@ -378,6 +424,7 @@
   </section>
 
   <section class="cta-band">
+    <svg class="rise" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0,190 60,150 100,178 170,118 210,160 275,104 330,150 400,92 440,128 520,74 570,122 650,66 700,104 780,58 830,92 910,44 960,82 1040,36 1090,62 1200,10"/></svg>
     <div class="wrap">
       <div class="eyebrow" style="justify-content:center;"><span class="n">05</span> Apply</div>
       <h2 class="serif">Join Areté</h2>
@@ -507,7 +554,9 @@
 })();
 
 window.addEventListener('scroll', () => {
-  document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 20);
+  const bar = document.getElementById('siteHeader');
+  bar.classList.toggle('scrolled', window.scrollY > 20);
+  bar.classList.toggle('on-black', document.querySelector('.cta-band').getBoundingClientRect().top < bar.offsetHeight/2);
 });
 
 document.querySelectorAll('.faq-item').forEach(item => {
@@ -557,6 +606,40 @@ document.querySelectorAll('.faq-item').forEach(item => {
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+})();
+
+// Section drawings follow the scroll: each line is drawn as its section comes up, and stays.
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const items = [...document.querySelectorAll('.sketch, .rise')].map(el => ({el, line: el.querySelector('.ink'), parts: [...el.querySelectorAll('[data-at]')], now: 0, goal: 0}));
+  function paint(it){
+    const p = it.now;
+    if(it.line){
+      it.line.style.strokeDasharray = p >= 1 ? 'none' : '1 1.2';
+      it.line.style.strokeDashoffset = 1 - p;
+      it.line.style.opacity = p > .002 ? 1 : 0;
+    } else it.el.style.clipPath = `inset(-10px ${100*(1-p)}% -10px 0)`;
+    it.parts.forEach(x => x.classList.toggle('wait', p <= +x.dataset.at));
+  }
+  let running = false;
+  function step(){
+    running = false;
+    items.forEach(it => {
+      if(it.now >= it.goal) return;
+      it.now = Math.min(it.goal, it.now + Math.max(.0025, (it.goal-it.now)*.07));
+      paint(it); running = running || it.now < it.goal;
+    });
+    if(running) requestAnimationFrame(step);
+  }
+  function look(){
+    items.forEach(it => {
+      const top = it.el.getBoundingClientRect().top, p = (innerHeight*.92 - top)/(innerHeight*.5);
+      it.goal = Math.max(it.goal, Math.min(1, Math.max(0, p)));
+    });
+    if(!running){ running = true; requestAnimationFrame(step); }
+  }
+  items.forEach(paint);
+  addEventListener('scroll', look, {passive:true}); addEventListener('resize', look); look();
 })();
 </script>
 </body>
