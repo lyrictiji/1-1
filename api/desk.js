@@ -21,16 +21,21 @@ function state(me, coach, {hours, calls, people}){
   return {coach, me: {id: me.id, name: me.name}, length: hours.length, slots,
     students: coach ? Object.entries(people).filter(([id]) => id !== me.id).map(([id, n]) => ({id, name: n})).sort((a, b) => a.name.localeCompare(b.name)) : []};
 }
-async function journal(id){
-  const [flat] = await store.redis(['HGETALL', 'journal:' + id]), all = Object.entries(store.pairs(flat)).map(([k, v]) => [k, JSON.parse(v)]);
-  const notes = all.filter(([k]) => k[0] === 'n').sort(([a], [b]) => a < b ? -1 : 1);
-  return all.filter(([k]) => k[0] === 'e').sort(([a], [b]) => a < b ? 1 : -1).map(([k, e]) => ({id: k, when: e.when, text: e.text, pics: e.pics || [], coach: !!e.coach, trade: e.trade || null, notes: notes.filter(([, n]) => n.entry === k).map(([, n]) => ({text: n.text, pics: n.pics || []}))}));
+// Everything in one journal. A damaged line is skipped instead of taking the whole journal down
+async function lines(id){
+  const [flat] = await store.redis(['HGETALL', 'journal:' + id]);
+  return Object.entries(store.pairs(flat)).flatMap(([k, v]) => { try{ const x = JSON.parse(v); return x && typeof x === 'object' ? [[k, x]] : []; } catch { console.error('journal line skipped', k); return []; } });
 }
-const stamp = () => String(Date.now()).padStart(15, '0') + '-' + Math.random().toString(36).slice(2, 8);
+async function journal(id){
+  const all = await lines(id);
+  const notes = all.filter(([k]) => k[0] === 'n').sort(([a], [b]) => a < b ? -1 : 1);
+  return all.filter(([k]) => k[0] === 'e').sort(([a], [b]) => a < b ? 1 : -1).map(([k, e]) => ({id: k, when: e.when, text: e.text || '', pics: e.pics || [], coach: !!e.coach, trade: e.trade || null, notes: notes.filter(([, n]) => n.entry === k).map(([, n]) => ({text: n.text, pics: n.pics || []}))}));
+}
+const stamp = once => String(Date.now()).padStart(15, '0') + '-' + (once || Math.random().toString(36).slice(2, 8));
 
 // Takes out one entry with everything attached to it. A student can remove what they wrote, Diego can remove anything
 async function removeEntry(whose, coach, id){
-  const box = 'journal:' + whose, [flat] = await store.redis(['HGETALL', box]), all = Object.entries(store.pairs(flat)).map(([k, v]) => [k, JSON.parse(v)]);
+  const box = 'journal:' + whose, all = await lines(whose);
   const entry = id.startsWith('e:') && all.find(([k]) => k === id); if(!entry) return {entries: await journal(whose)};                // already gone
   if(entry[1].coach && !coach) return {error: 'Only Diego can delete that one.'};
   const gone = all.filter(([k, x]) => k === id || (k[0] === 'n' && x.entry === id)), kept = new Set(all.filter(x => !gone.includes(x)).flatMap(([, x]) => x.pics || []));
@@ -62,8 +67,11 @@ async function act(me, coach, b){
         await store.redis(['HSET', 'journal:' + whose, id, JSON.stringify(next)], ...gone.map(x => ['DEL', pictures.key(whose, x)]));
         return {entries: await journal(whose)};
       }
-      const box = 'journal:' + whose, [count] = await store.redis(['HLEN', box]); if(count >= MOST) return {error: 'This journal is full.'};
-      await store.redis(b.do === 'write' ? ['HSET', box, 'e:' + stamp(), JSON.stringify({when: Date.now(), text, ...(coach && {coach: true}), ...(trade && {trade})})] : ['HSET', box, 'n:' + stamp(), JSON.stringify({entry, text})]);
+      // Each form sends its own code, so trying again after a lost connection can't save the same thing twice
+      const once = /^[a-z0-9]{12}$/.test(b.once) ? b.once : '', box = 'journal:' + whose, [keys] = await store.redis(['HKEYS', box]), count = keys.length, letter = b.do === 'write' ? 'e:' : 'n:';
+      if(once && keys.some(k => k.startsWith(letter) && k.endsWith('-' + once))) return {entries: await journal(whose)};
+      if(count >= MOST) return {error: 'This journal is full.'};
+      await store.redis(b.do === 'write' ? ['HSET', box, 'e:' + stamp(once), JSON.stringify({when: Date.now(), text, ...(coach && {coach: true}), ...(trade && {trade})})] : ['HSET', box, 'n:' + stamp(once), JSON.stringify({entry, text})]);
     }
     return {entries: await journal(whose)};
   }
