@@ -1,6 +1,8 @@
 // Saved data: a Redis database, reached over HTTPS. Vercel fills in these settings when the database is connected.
-const URL_ = () => process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || '';
-const TOKEN = () => process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || '';
+// Vercel can put a prefix in front of these names, so match on how they end
+const setting = (...ends) => { for(const end of ends) for(const k in process.env) if(k.endsWith(end) && process.env[k]) return process.env[k]; return ''; };
+const URL_ = () => setting('KV_REST_API_URL', 'REDIS_REST_URL');
+const TOKEN = () => setting('KV_REST_API_TOKEN', 'REDIS_REST_TOKEN');
 const ready = () => !!(URL_() && TOKEN());
 
 async function redis(...commands){
