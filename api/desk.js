@@ -28,12 +28,24 @@ async function journal(id){
 }
 const stamp = () => String(Date.now()).padStart(15, '0') + '-' + Math.random().toString(36).slice(2, 8);
 
+// Takes out one entry with everything attached to it. A student can remove what they wrote, Diego can remove anything
+async function removeEntry(whose, coach, id){
+  const box = 'journal:' + whose, [flat] = await store.redis(['HGETALL', box]), all = Object.entries(store.pairs(flat)).map(([k, v]) => [k, JSON.parse(v)]);
+  const entry = id.startsWith('e:') && all.find(([k]) => k === id); if(!entry) return {entries: await journal(whose)};                // already gone
+  if(entry[1].coach && !coach) return {error: 'Only Diego can delete that one.'};
+  const gone = all.filter(([k, x]) => k === id || (k[0] === 'n' && x.entry === id)), kept = new Set(all.filter(x => !gone.includes(x)).flatMap(([, x]) => x.pics || []));
+  const pics = [...new Set(gone.flatMap(([, x]) => x.pics || []))].filter(x => !kept.has(x));
+  await store.redis(['HDEL', box, ...gone.map(([k]) => k)], ...pics.map(x => ['DEL', pictures.key(whose, x)]));
+  return {entries: await journal(whose)};
+}
+
 async function act(me, coach, b){
   const at = Number.isSafeInteger(b.at) ? b.at : 0;
   const whose = coach ? String(b.student || '') : me.id;                                     // a student can only ever reach their own journal
-  if(['read', 'write', 'edit', 'note', 'picture'].includes(b.do)){
+  if(['read', 'write', 'edit', 'remove', 'note', 'picture'].includes(b.do)){
     if(coach && !(await store.redis(['HEXISTS', 'students', whose]))[0]) return {error: 'That student isn’t here.'};
     if(b.do === 'picture') return {error: 'Pictures are turned off. Save your trade without them.'};    // for pages opened before this change
+    if(b.do === 'remove') return removeEntry(whose, coach, String(b.entry || ''));
     if(b.do !== 'read'){
       const text = typeof b.text === 'string' ? b.text.trim() : '';
       let trade = null; if(b.trade && b.do !== 'note'){ trade = checkTrade(b.trade); if(typeof trade === 'string') return {error: trade}; }
