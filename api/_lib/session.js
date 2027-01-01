@@ -10,7 +10,7 @@ const APP = process.env.DISCORD_CLIENT_ID || '1588428580122009663';
 const SERVER = process.env.DISCORD_SERVER_ID || '1533138785846562826';
 const STUDENT_ROLE = process.env.DISCORD_STUDENT_ROLE_ID || '1539095014590783568';
 // Diego's own Discord user number. Whoever signs in with it sees every journal and sets the hours
-const COACH = () => process.env.DISCORD_COACH_ID || '';
+const COACH = () => process.env.DISCORD_COACH_ID || '1248776953884835891';
 const secret = () => (process.env.DISCORD_CLIENT_SECRET || '').trim();
 const ready = () => secret().length >= 24;
 
