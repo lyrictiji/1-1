@@ -8,7 +8,7 @@ module.exports = (req, res) => {
   const state = crypto.randomBytes(24).toString('base64url');
   const to = new URL('https://discord.com/oauth2/authorize');
   to.search = new URLSearchParams({
-    client_id: process.env.DISCORD_CLIENT_ID, response_type: 'code', redirect_uri: s.SITE + '/api/callback',
+    client_id: s.APP, response_type: 'code', redirect_uri: s.SITE + '/api/callback',
     scope: 'identify guilds.members.read', state,
     // Returning students go straight through; ?switch shows Discord's screen again so they can change account
     prompt: new URL(req.url, s.SITE).searchParams.has('switch') ? 'consent' : 'none',

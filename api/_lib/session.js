@@ -5,10 +5,16 @@ const SITE = (process.env.SITE_URL || 'https://1-1-arete17.vercel.app').replace(
 const HOME = 'https://areteproject.xyz/';
 const SIGNED_IN_FOR = 24 * 60 * 60;          // seconds; after a day Discord is asked again, so a removed student loses access
 
-const NEEDED = ['DISCORD_CLIENT_ID', 'DISCORD_CLIENT_SECRET', 'DISCORD_SERVER_ID', 'DISCORD_STUDENT_ROLE_ID', 'SESSION_SECRET'];
-const ready = () => NEEDED.every(k => process.env[k]) && process.env.SESSION_SECRET.length >= 32;
+// These three are public numbers, not passwords. The one secret, DISCORD_CLIENT_SECRET, lives only in Vercel's settings.
+const APP = process.env.DISCORD_CLIENT_ID || '1588428580122009663';
+const SERVER = process.env.DISCORD_SERVER_ID || '1533138785846562826';
+const STUDENT_ROLE = process.env.DISCORD_STUDENT_ROLE_ID || '1539095014590783568';
+const secret = () => (process.env.DISCORD_CLIENT_SECRET || '').trim();
+const ready = () => secret().length >= 24;
 
-const sign = text => crypto.createHmac('sha256', process.env.SESSION_SECRET).update(text).digest('base64url');
+// Cookies are signed with a key made from that secret, so a new secret signs everyone out
+const key = () => crypto.createHmac('sha256', secret()).update('arete student cookies').digest();
+const sign = text => crypto.createHmac('sha256', key()).update(text).digest('base64url');
 
 // "purpose" keeps a token made for one cookie from being accepted as another
 function seal(purpose, data, seconds){
@@ -46,4 +52,4 @@ function html(res, status, page, cookies = []){
   if(cookies.length) res.setHeader('Set-Cookie', cookies);
   res.end(page);
 }
-module.exports = {SITE, HOME, SIGNED_IN_FOR, ready, seal, open, setCookie, readCookie, go, html};
+module.exports = {APP, SERVER, STUDENT_ROLE, secret, SITE, HOME, SIGNED_IN_FOR, ready, seal, open, setCookie, readCookie, go, html};

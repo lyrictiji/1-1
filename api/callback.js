@@ -17,16 +17,16 @@ module.exports = async (req, res) => {
   try{
     const token = await fetch(API + '/oauth2/token', {method: 'POST', signal: quick(), body: new URLSearchParams({
       grant_type: 'authorization_code', code: q.get('code'), redirect_uri: s.SITE + '/api/callback',
-      client_id: process.env.DISCORD_CLIENT_ID, client_secret: process.env.DISCORD_CLIENT_SECRET,
+      client_id: s.APP, client_secret: s.secret(),
     })});
     if(!token.ok){ console.error('Discord token', token.status); return tryAgain('Discord couldn’t finish the sign in.'); }
     const {access_token} = await token.json();
 
-    const answer = await fetch(`${API}/users/@me/guilds/${process.env.DISCORD_SERVER_ID}/member`, {signal: quick(), headers: {Authorization: 'Bearer ' + access_token}});
+    const answer = await fetch(`${API}/users/@me/guilds/${s.SERVER}/member`, {signal: quick(), headers: {Authorization: 'Bearer ' + access_token}});
     if(answer.status !== 404 && !answer.ok){ console.error('Discord member', answer.status); return tryAgain('Discord couldn’t be reached. Give it a minute.'); }
     const member = answer.ok ? await answer.json() : null;
 
-    if(!member || !member.user || !(member.roles || []).includes(process.env.DISCORD_STUDENT_ROLE_ID)){
+    if(!member || !member.user || !(member.roles || []).includes(s.STUDENT_ROLE)){
       return s.html(res, 403, pages.message('This part is for students.', 'That Discord account doesn’t have the student role. If you’re a student, make sure you signed in with the right account, or message Diego.', {label: 'Use another account', href: '/api/login?switch'}), [done, s.setCookie('student', '', 0)]);
     }
     const u = member.user, name = member.nick || u.global_name || u.username;
