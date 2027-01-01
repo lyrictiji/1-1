@@ -1,5 +1,4 @@
 // Everything the student page reads and saves. Who you are comes only from the signed cookie, never from the request.
-const crypto = require('crypto');
 const s = require('./_lib/session');
 const store = require('./_lib/store');
 const H = require('./_lib/hours');
@@ -29,42 +28,30 @@ async function journal(id){
 }
 const stamp = () => String(Date.now()).padStart(15, '0') + '-' + Math.random().toString(36).slice(2, 8);
 
-// The page shrinks pictures before sending. Each is kept for an hour, then for good once it is part of a saved entry
-async function savePicture(whose, data){
-  if(!pictures.ok(data)) return {error: 'That picture couldn’t be used. Try a screenshot or a JPG or PNG.'};
-  const id = crypto.randomBytes(12).toString('hex'), [count] = await store.redis(['INCR', 'pictures:' + whose + ':' + new Date().toISOString().slice(0, 10)]);
-  if(count > 60) return {error: 'That’s a lot of pictures for one day. Try again tomorrow.'};
-  await store.redis(['SET', pictures.key(whose, id), data, 'EX', 3600], ['EXPIRE', 'pictures:' + whose + ':' + new Date().toISOString().slice(0, 10), 172800]);
-  return {picture: id};
-}
-
 async function act(me, coach, b){
   const at = Number.isSafeInteger(b.at) ? b.at : 0;
   const whose = coach ? String(b.student || '') : me.id;                                     // a student can only ever reach their own journal
   if(['read', 'write', 'edit', 'note', 'picture'].includes(b.do)){
     if(coach && !(await store.redis(['HEXISTS', 'students', whose]))[0]) return {error: 'That student isn’t here.'};
-    if(b.do === 'picture') return savePicture(whose, b.data);
+    if(b.do === 'picture') return {error: 'Pictures are turned off. Save your trade without them.'};    // for pages opened before this change
     if(b.do !== 'read'){
-      const pics = Array.isArray(b.pics) ? [...new Set(b.pics)] : [];
-      if(pics.length > 6 || pics.some(x => !pictures.ID.test(x))) return {error: 'Up to 6 pictures at a time.'};
-      if(pics.length && (await store.redis(...pics.map(x => ['EXISTS', pictures.key(whose, x)]))).some(x => !x)) return {error: 'A picture didn’t finish uploading. Add it again.'};
       const text = typeof b.text === 'string' ? b.text.trim() : '';
       let trade = null; if(b.trade && b.do !== 'note'){ trade = checkTrade(b.trade); if(typeof trade === 'string') return {error: trade}; }
-      if((!text && !pics.length && !trade) || text.length > LONGEST) return {error: 'Write something or add a picture first, up to 5,000 characters.'};
+      if((!text && !trade && b.do !== 'edit') || text.length > LONGEST) return {error: 'Write something first, up to 5,000 characters.'};
       let entry = '';
       if(b.do === 'note'){ entry = String(b.entry || ''); if(!coach || !/^e:[\w-]+$/.test(entry) || !(await store.redis(['HEXISTS', 'journal:' + whose, entry]))[0]) return {error: 'That entry isn’t here.'}; }
       if(b.do === 'edit'){ // only whoever wrote it can change it
         const id = String(b.entry || ''), [raw] = /^e:[\w-]+$/.test(id) ? await store.redis(['HGET', 'journal:' + whose, id]) : [null], old = raw && JSON.parse(raw);
         if(!old || !!old.coach !== coach) return {error: 'That entry can’t be changed.'};
         if(!!old.trade !== !!trade) return {error: 'Fill in the trade first.'};
+        // no new pictures, but ones saved earlier stay until their owner takes them off
+        const pics = (old.pics || []).filter(x => !Array.isArray(b.pics) || b.pics.includes(x)); if(!text && !trade && !pics.length) return {error: 'Write something first, up to 5,000 characters.'};
         const next = {when: old.when, text, ...(pics.length && {pics}), ...(old.coach && {coach: true}), ...(trade && {trade})}, gone = (old.pics || []).filter(x => !pics.includes(x));
-        await store.redis(...pics.map(x => ['PERSIST', pictures.key(whose, x)]), ['HSET', 'journal:' + whose, id, JSON.stringify(next)], ...gone.map(x => ['DEL', pictures.key(whose, x)]));
+        await store.redis(['HSET', 'journal:' + whose, id, JSON.stringify(next)], ...gone.map(x => ['DEL', pictures.key(whose, x)]));
         return {entries: await journal(whose)};
       }
       const box = 'journal:' + whose, [count] = await store.redis(['HLEN', box]); if(count >= MOST) return {error: 'This journal is full.'};
-      const saved = {text, ...(pics.length && {pics})};
-      await store.redis(...pics.map(x => ['PERSIST', pictures.key(whose, x)]),
-        b.do === 'write' ? ['HSET', box, 'e:' + stamp(), JSON.stringify({when: Date.now(), ...saved, ...(coach && {coach: true}), ...(trade && {trade})})] : ['HSET', box, 'n:' + stamp(), JSON.stringify({entry, ...saved})]);
+      await store.redis(b.do === 'write' ? ['HSET', box, 'e:' + stamp(), JSON.stringify({when: Date.now(), text, ...(coach && {coach: true}), ...(trade && {trade})})] : ['HSET', box, 'n:' + stamp(), JSON.stringify({entry, text})]);
     }
     return {entries: await journal(whose)};
   }
