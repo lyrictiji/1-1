@@ -3,13 +3,14 @@ const crypto = require('crypto');
 const s = require('./_lib/session');
 const pages = require('./_lib/pages');
 const store = require('./_lib/store');
+const tell = require('./_lib/tell');
 
 module.exports = async (req, res) => {
   // /api/login?check says which parts are connected, never any value
   if(new URL(req.url, s.SITE).searchParams.has('check')){
     let data = 'missing'; if(store.ready()) data = await store.redis(['PING']).then(() => 'works', e => { console.error('store check', e.message); return 'not answering'; });
     res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store');
-    return res.end(JSON.stringify({signin: s.ready(), database: data, diego: !!s.COACH(), alerts: !!process.env.DISCORD_WEBHOOK_URL}));
+    return res.end(JSON.stringify({signin: s.ready(), database: data, diego: !!s.COACH(), alerts: await tell.check()}));
   }
   if(!s.ready()) res.setHeader('X-Setup', s.secret() ? 'secret too short' : 'secret missing');   // says what to fix, never the value
   if(!s.ready()) return s.html(res, 503, pages.message('Almost ready.', 'Student sign in isn’t switched on yet. Check back soon.'));
