@@ -4,6 +4,7 @@ const s = require('./_lib/session');
 const pages = require('./_lib/pages');
 
 module.exports = (req, res) => {
+  if(!s.ready()) res.setHeader('X-Setup', s.secret() ? 'secret too short' : 'secret missing');   // says what to fix, never the value
   if(!s.ready()) return s.html(res, 503, pages.message('Almost ready.', 'Student sign in isn’t switched on yet. Check back soon.'));
   const state = crypto.randomBytes(24).toString('base64url');
   const to = new URL('https://discord.com/oauth2/authorize');
