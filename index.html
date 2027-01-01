@@ -164,10 +164,6 @@
   .faq-a > div{overflow:hidden;}
   .faq-a p{color:var(--muted); font-size:15px; line-height:1.65; margin:0; padding:0 44px 24px 0;}
 
-  .cta-band{text-align:center; padding:130px 0;}
-  .cta-band h2{font-size:clamp(32px,5.5vw,56px); font-weight:400;}
-  .cta-band .ctas{display:flex; gap:14px; justify-content:center; margin-top:34px; flex-wrap:wrap;}
-
   footer{border-top:1px solid var(--border); padding:50px 0 calc(40px + env(safe-area-inset-bottom,0px)); color:var(--muted-2); font-size:13px;}
   .foot-grid{display:flex; justify-content:space-between; flex-wrap:wrap; gap:30px;}
   .foot-links{display:flex; gap:20px; flex-wrap:wrap;}
@@ -220,18 +216,20 @@
   @media (max-width:900px){.intro{grid-template-columns:minmax(0,1fr); gap:44px;} .sketch{max-width:520px;}}
   @media (max-width:640px){.sketch text{font-size:20px;} .sketch .ink{stroke-width:2.1;}}
 
-  /* The end of the page: solid black, with the line running edge to edge */
-  .ending, header.on-black{
+  /* Dark version of the top bar, for when a black testimonial passes behind it */
+  header.on-black{
     --bg:#0e0e0e; --bg-rgb:14,14,14; --fg:#f5f5f3; --ink:245,245,243; --muted:#bdbdb9; --muted-2:#9a9a96;
     --btn:#f5f5f3; --btn-hover:#d8d8d5; --btn-fg:#0e0e0e;
     --border:rgba(var(--ink),.16); --border-2:rgba(var(--ink),.3); color:var(--fg);
   }
-  .ending{background:var(--bg); position:relative; z-index:1; isolation:isolate;}
-  .night{position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none;}
   header.on-black{background:linear-gradient(to bottom, rgba(var(--bg-rgb),.95), rgba(var(--bg-rgb),.8));}
-  .cta-band{border-top:0; padding:130px 0;}
-  .cta-band h2{font-size:clamp(46px,8vw,104px); line-height:1.02; margin:22px 0 0; letter-spacing:-.015em;}
-  footer{position:relative; z-index:1; color:var(--muted-2);}
+  /* The page ends on the same paper, with the same snow falling past it */
+  footer{position:relative; z-index:1; padding:72px 0 calc(48px + env(safe-area-inset-bottom,0px));}
+  footer .logo{color:var(--fg);}
+  .foot-grid > div > p{margin:0; line-height:1.6;}
+  .foot-links{gap:12px 26px; font-size:13.5px; color:var(--muted);}
+  .foot-links a{transition:color .2s;} .foot-links a:hover{color:var(--fg);}
+  .foot-legal{margin-top:48px;}
 
   /* The opening settles into place */
   @media (prefers-reduced-motion:no-preference){
@@ -281,6 +279,26 @@
     .shots{columns:auto; display:flex; align-items:flex-start; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; margin:44px -18px 0; padding:0 18px 12px; scroll-padding:0 18px;}
     .shot{flex:0 0 90%; margin:0; scroll-snap-align:start;}
   }
+  .hero h1.name{font-size:clamp(80px,9.2vw,122px); line-height:.95; letter-spacing:-.02em; white-space:nowrap; margin:14px 0 0 .035em;}
+
+  /* Liquid glass: the top bar, the small badge and the buttons. Blurs what passes behind, with a bright rim like the edge of a lens */
+  :root{--glass:linear-gradient(135deg, rgba(255,255,255,.46), rgba(255,255,255,.04) 42%, rgba(255,255,255,.26)); --rim:#fff; --glow:rgba(255,255,255,.4); --edge:rgba(19,19,19,.17); --drop:rgba(19,19,19,.3);}
+  header.on-black{--glass:linear-gradient(135deg, rgba(255,255,255,.2), rgba(255,255,255,.05) 45%, rgba(255,255,255,.12)); --rim:rgba(255,255,255,.5); --glow:rgba(255,255,255,.14); --edge:rgba(255,255,255,.16); --drop:rgba(0,0,0,.7);}
+  header nav, .kicker, .btn:not(.btn-solid){
+    background:var(--glass); border:1px solid var(--edge);
+    -webkit-backdrop-filter:blur(7px) saturate(170%); backdrop-filter:blur(7px) saturate(170%);
+    box-shadow:inset 0 1.5px 1px -.5px var(--rim), inset 1.5px 0 1px -1px var(--rim), inset 0 -1.5px 1.5px -1px var(--rim), inset 0 0 14px var(--glow), 0 12px 28px -16px var(--drop);
+  }
+  header, header.on-black{background:none; -webkit-backdrop-filter:none; backdrop-filter:none; border:0; padding:calc(12px + env(safe-area-inset-top,0px)) 14px 0; pointer-events:none;}
+  header nav{pointer-events:auto; max-width:1152px; padding:7px 8px 7px 24px; border-radius:999px; transition:box-shadow .3s, border-color .3s;}
+  header .logo{color:var(--fg); font-size:19px;}
+  .btn{border-radius:999px;}
+  .btn:not(.btn-solid):hover{background:var(--glass); border-color:var(--border-2); transform:translateY(-1px);}
+  .btn-solid{background:linear-gradient(180deg, #3a3a3a, #131313 46%, #1f1f1f); border-color:#131313; box-shadow:inset 0 1.5px 1px -.5px rgba(255,255,255,.5), inset 0 -1.5px 1.5px -1px rgba(255,255,255,.26), 0 12px 24px -14px rgba(19,19,19,.65);}
+  .btn-solid:hover{background:linear-gradient(180deg, #505050, #2a2a2a 46%, #363636); border-color:#2a2a2a; transform:translateY(-1px);}
+  header.on-black .btn-solid{background:linear-gradient(180deg, #fff, #e9e9e6 50%, #f7f7f5); border-color:#f5f5f3; box-shadow:inset 0 -2px 3px -1px rgba(0,0,0,.16), 0 10px 26px -14px rgba(255,255,255,.5);}
+  @media (max-width:640px){header, header.on-black{padding-left:10px; padding-right:10px;} header nav{padding-left:20px;}}
+  @media (prefers-reduced-transparency:reduce){header nav, .kicker, .btn:not(.btn-solid){background:var(--bg); -webkit-backdrop-filter:none; backdrop-filter:none;}}
 </style>
 </head>
 <body>
@@ -305,10 +323,10 @@
     <div class="wrap">
       <div>
       <div class="kicker"><span class="dot"></span> 1-1 seats limited</div>
-      <h1>Trade with <em>Areté</em>.</h1>
+      <h1 class="name"><em>Areté</em>.</h1>
       <p class="lead">The Greeks had a word for living up to your full potential: areté. In trading, you earn it one disciplined decision at a time. We work with you <span style="white-space:nowrap">1-on-1</span> to get there, whether you’re a beginner or an experienced futures trader.</p>
       <div class="hero-ctas">
-        <a class="btn btn-solid" id="heroJoinBtn" href="#pricing">Join</a>
+        <a class="btn btn-solid" id="heroJoinBtn" href="#pricing">Apply Here</a>
         <a class="btn" href="#strategy">See how it works</a>
       </div>
       </div>
@@ -479,20 +497,6 @@
 
 </main>
 
-<div class="ending">
-  <canvas class="night" aria-hidden="true"></canvas>
-  <section class="cta-band">
-    <div class="wrap">
-      <div class="eyebrow" style="justify-content:center;"><span class="n">06</span> Apply</div>
-      <h2 class="serif">Join Areté</h2>
-      <p class="sub" style="margin:16px auto 0; text-align:center;">Apply here and join the next 1-on-1 call.</p>
-      <div class="ctas">
-        <a class="btn btn-solid" href="#pricing">Apply Here</a>
-      </div>
-    </div>
-  </section>
-
-
 <footer>
   <div class="wrap">
     <div class="foot-grid">
@@ -503,7 +507,7 @@
       <div class="foot-links">
         <a href="#strategy">LIT X AMD</a>
         <a href="#psychology">Psychology</a>
-      <a href="#testimonials">Testimonials</a>
+        <a href="#testimonials">Testimonials</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
       </div>
@@ -514,7 +518,6 @@
     </div>
   </div>
 </footer>
-</div>
 
 
 <script>
@@ -632,12 +635,14 @@ function snowfall(canvas, color){
   new ResizeObserver(resize).observe(canvas);
 }
 snowfall(document.getElementById('snowCanvas'), '126,133,143');
-snowfall(document.querySelector('.night'), '236,239,245');
 
 window.addEventListener('scroll', () => {
   const bar = document.getElementById('siteHeader');
   bar.classList.toggle('scrolled', window.scrollY > 20);
-  bar.classList.toggle('on-black', document.querySelector('.ending').getBoundingClientRect().top < bar.offsetHeight/2);
+  // The bar turns to dark glass while a black testimonial passes behind the logo
+  const l = bar.querySelector('.logo').getBoundingClientRect(), x = l.left + l.width/2, y = l.top + l.height/2;
+  const onShot = [...document.querySelectorAll('.shot')].some(s => { const r = s.getBoundingClientRect(); return r.left < x && r.right > x && r.top < y && r.bottom > y; });
+  bar.classList.toggle('on-black', onShot);
 });
 
 // Testimonials: no right-click menu, long-press menu or dragging, so the pictures can't be saved that way.
