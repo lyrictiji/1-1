@@ -1,0 +1,49 @@
+// Shared helpers for the student sign in. Files in a folder that starts with "_" are not web addresses.
+const crypto = require('crypto');
+
+const SITE = (process.env.SITE_URL || 'https://1-1-arete17.vercel.app').replace(/\/+$/, '');
+const HOME = 'https://areteproject.xyz/';
+const SIGNED_IN_FOR = 24 * 60 * 60;          // seconds; after a day Discord is asked again, so a removed student loses access
+
+const NEEDED = ['DISCORD_CLIENT_ID', 'DISCORD_CLIENT_SECRET', 'DISCORD_SERVER_ID', 'DISCORD_STUDENT_ROLE_ID', 'SESSION_SECRET'];
+const ready = () => NEEDED.every(k => process.env[k]) && process.env.SESSION_SECRET.length >= 32;
+
+const sign = text => crypto.createHmac('sha256', process.env.SESSION_SECRET).update(text).digest('base64url');
+
+// "purpose" keeps a token made for one cookie from being accepted as another
+function seal(purpose, data, seconds){
+  const body = Buffer.from(JSON.stringify({...data, exp: Date.now() + seconds*1000})).toString('base64url');
+  return body + '.' + sign(purpose + '.' + body);
+}
+function open(purpose, token){
+  const [body, mac, extra] = String(token || '').split('.');
+  if(!body || !mac || extra !== undefined) return null;
+  const want = Buffer.from(sign(purpose + '.' + body)), got = Buffer.from(mac);
+  if(want.length !== got.length || !crypto.timingSafeEqual(want, got)) return null;
+  try{ const data = JSON.parse(Buffer.from(body, 'base64url')); return data.exp > Date.now() ? data : null; } catch { return null; }
+}
+
+function cookie(req, name){
+  for(const part of (req.headers.cookie || '').split(';')){
+    const i = part.indexOf('='); if(i > 0 && part.slice(0, i).trim() === name) return part.slice(i+1).trim();
+  }
+  return '';
+}
+const setCookie = (name, value, seconds) => `__Host-${name}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${seconds}`;
+const readCookie = (req, name) => cookie(req, '__Host-' + name);
+
+function go(res, to, cookies = []){
+  res.statusCode = 302; res.setHeader('Location', to); res.setHeader('Cache-Control', 'no-store');
+  if(cookies.length) res.setHeader('Set-Cookie', cookies);
+  res.end();
+}
+function html(res, status, page, cookies = []){
+  res.statusCode = status;
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'private, no-store');
+  res.setHeader('X-Frame-Options', 'DENY'); res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'no-referrer'); res.setHeader('X-Robots-Tag', 'noindex');
+  if(cookies.length) res.setHeader('Set-Cookie', cookies);
+  res.end(page);
+}
+module.exports = {SITE, HOME, SIGNED_IN_FOR, ready, seal, open, setCookie, readCookie, go, html};
