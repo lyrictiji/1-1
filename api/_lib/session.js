@@ -9,6 +9,8 @@ const SIGNED_IN_FOR = 24 * 60 * 60;          // seconds; after a day Discord is 
 const APP = process.env.DISCORD_CLIENT_ID || '1588428580122009663';
 const SERVER = process.env.DISCORD_SERVER_ID || '1533138785846562826';
 const STUDENT_ROLE = process.env.DISCORD_STUDENT_ROLE_ID || '1539095014590783568';
+// Diego's own Discord user number. Whoever signs in with it sees every journal and sets the hours
+const COACH = () => process.env.DISCORD_COACH_ID || '';
 const secret = () => (process.env.DISCORD_CLIENT_SECRET || '').trim();
 const ready = () => secret().length >= 24;
 
@@ -52,4 +54,4 @@ function html(res, status, page, cookies = []){
   if(cookies.length) res.setHeader('Set-Cookie', cookies);
   res.end(page);
 }
-module.exports = {APP, SERVER, STUDENT_ROLE, secret, SITE, HOME, SIGNED_IN_FOR, ready, seal, open, setCookie, readCookie, go, html};
+module.exports = {COACH, APP, SERVER, STUDENT_ROLE, secret, SITE, HOME, SIGNED_IN_FOR, ready, seal, open, setCookie, readCookie, go, html};

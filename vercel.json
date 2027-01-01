@@ -1,5 +1,8 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [{ "source": "/students", "destination": "/api/students" }]
+  "rewrites": [
+    { "source": "/students", "destination": "/api/students" },
+    { "source": "/students/:page(journal|calls)", "destination": "/api/students?page=:page" }
+  ]
 }

@@ -1,6 +1,7 @@
 // Step 2: Discord sends the student back. Check they are in the server and hold the student role.
 const s = require('./_lib/session');
 const pages = require('./_lib/pages');
+const store = require('./_lib/store');
 const API = 'https://discord.com/api/v10';
 const quick = () => AbortSignal.timeout(8000);
 
@@ -26,10 +27,11 @@ module.exports = async (req, res) => {
     if(answer.status !== 404 && !answer.ok){ console.error('Discord member', answer.status); return tryAgain('Discord couldn’t be reached. Give it a minute.'); }
     const member = answer.ok ? await answer.json() : null;
 
-    if(!member || !member.user || !(member.roles || []).includes(s.STUDENT_ROLE)){
+    if(!member || !member.user || !((member.roles || []).includes(s.STUDENT_ROLE) || (s.COACH() && member.user.id === s.COACH()))){
       return s.html(res, 403, pages.message('This part is for students.', 'That Discord account doesn’t have the student role. If you’re a student, make sure you signed in with the right account, or message Diego.', {label: 'Use another account', href: '/api/login?switch'}), [done, s.setCookie('student', '', 0)]);
     }
     const u = member.user, name = member.nick || u.global_name || u.username;
+    if(store.ready()) await store.redis(['HSET', 'students', u.id, String(name).slice(0, 40)]).catch(e => console.error('Could not save the name', e.message));
     const session = s.seal('student', {id: u.id, name: String(name).slice(0, 40), avatar: u.avatar || ''}, s.SIGNED_IN_FOR);
     s.go(res, '/students', [done, s.setCookie('student', session, s.SIGNED_IN_FOR)]);
   } catch(e){
